@@ -1,6 +1,9 @@
+
 # 📚 TOEIC 多益商務單字大師 (TOEIC Vocabulary Master)
 
 一個專為多益（TOEIC）備考設計的互動式單字學習與測驗網頁應用程式。採用**「先看單字記憶 $\rightarrow$ 再進行實戰出題」**的雙階段學習閉環，結合 3D 翻轉字卡、真人語音朗讀與雙語切換開關，幫助學習者高效掌握高頻商務字彙與搭配詞。
+
+<img width="1008" height="765" alt="截圖 2026-12-09 23 52 09" src="https://github.com/user-attachments/assets/1941dd9a-bed6-4636-a1fb-2882147db830" />
 
 🔗 **線上體驗 (Live Demo)**：`https://<你的GitHub帳號>.github.io/<專案名稱>/`
 
