@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOEIC 多益商務單字大師 | 互動學習與實戰測驗</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* 3D Flashcard Flip Animation */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-800 flex items-center justify-center text-white font-extrabold text-lg shadow-md">
+          T+
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-none">
+            TOEIC 多益商務單字大師
+          </h1>
+          <p class="text-xs text-slate-500 mt-1 hidden sm:block">分級主題學習・搭配詞解析・Part 5 實戰模擬</p>
+        </div>
+      </div>
+
+      <!-- Global Stats & Actions -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden md:flex items-center gap-3 bg-slate-100 px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-600">
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+            已熟記：<strong id="stat-mastered" class="text-slate-900">0</strong>
+          </span>
+          <span class="text-slate-300">|</span>
+          <span class="flex items-center gap-1.5">
+            <i class="fa-solid fa-star text-amber-400"></i>
+            重點本：<strong id="stat-bookmarked" class="text-slate-900">0</strong>
+          </span>
+        </div>
+
+        <button onclick="openModal('import-modal')" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-brand-600 bg-slate-100 hover:bg-brand-50 px-3 py-2 rounded-xl transition flex items-center gap-1.5" title="匯入自訂單字">
+          <i class="fa-solid fa-file-import"></i>
+          <span class="hidden sm:inline">匯入單字</span>
+        </button>
+
+        <button onclick="openModal('tips-modal')" class="text-xs sm:text-sm font-medium text-brand-700 bg-brand-50 hover:bg-brand-100 px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+          <i class="fa-solid fa-lightbulb text-amber-500"></i>
+          <span>延伸學習建議</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    
+    <!-- Level & Topic Control Panel -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+        <!-- Level Tabs -->
+        <div class="flex flex-wrap items-center gap-2" id="level-tabs">
+          <button data-level="all" class="level-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-brand-600 text-white shadow-sm">
+            全部程度
+          </button>
+          <button data-level="Intermediate" class="level-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+            中級 (Intermediate)
+          </button>
+          <button data-level="Upper-Intermediate" class="level-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+            中高級 (Upper-Int.)
+          </button>
+          <button data-level="Advanced" class="level-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+            高級 (Advanced)
+          </button>
+          <button data-level="bookmarked" class="level-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 flex items-center gap-1.5">
+            <i class="fa-solid fa-star text-amber-500"></i>
+            <span>重點單字本 (<span id="tab-bookmark-count">0</span>)</span>
+          </button>
+        </div>
+
+        <!-- Mode Switcher (Study vs Quiz) -->
+        <div class="flex items-center gap-2 bg-slate-100 p-1.5 rounded-xl self-start lg:self-auto">
+          <button id="mode-study-btn" onclick="switchMode('study')" class="px-4 py-2 rounded-lg text-sm font-bold bg-white text-brand-700 shadow-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-book-open"></i>
+            <span>1. 先看單字學習</span>
+          </button>
+          <button id="mode-quiz-btn" onclick="switchMode('quiz')" class="px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-2">
+            <i class="fa-solid fa-pen-to-square"></i>
+            <span>2. 開始實戰出題</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic Selector & Filter Bar -->
+      <div class="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+        <div class="flex-1 flex flex-col sm:flex-row sm:items-center gap-3">
+          <label for="topic-select" class="text-sm font-bold text-slate-700 whitespace-nowrap flex items-center gap-1.5">
+            <i class="fa-solid fa-folder-open text-brand-500"></i> 商務主題：
+          </label>
+          <select id="topic-select" onchange="handleTopicChange(this.value)" class="w-full sm:w-80 bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-2.5 font-medium">
+            <!-- Populated dynamically -->
+          </select>
+
+          <!-- Search Input -->
+          <div class="relative flex-1 max-w-xs">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+            <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="搜尋單字或釋義..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:ring-brand-500 focus:border-brand-500">
+          </div>
+        </div>
+
+        <!-- Topic Progress Bar -->
+        <div class="flex items-center gap-3 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200/80">
+          <div class="text-xs font-medium text-slate-600">
+            本單元熟記進度：<span id="topic-progress-text" class="font-bold text-brand-700">0 / 0</span>
+          </div>
+          <div class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="topic-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PHASE 1: VOCABULARY STUDY VIEW             -->
+    <!-- ========================================== -->
+    <div id="study-view" class="space-y-6">
+      <!-- Study View Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-sm text-slate-500 font-medium">檢視模式：</span>
+          <div class="inline-flex rounded-xl bg-white border border-slate-200 p-1 shadow-xs">
+            <button id="view-flashcard-btn" onclick="setStudySubView('flashcard')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-50 text-brand-700 transition">
+              <i class="fa-solid fa-clone mr-1"></i> 單字卡模式
+            </button>
+            <button id="view-grid-btn" onclick="setStudySubView('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+              <i class="fa-solid fa-table-cells-large mr-1"></i> 總覽清單模式
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 cursor-pointer bg-white px-3 py-2 rounded-xl border border-slate-200">
+            <input type="checkbox" id="hide-mastered-toggle" onchange="renderStudyView()" class="rounded text-brand-600 focus:ring-brand-500">
+            <span>隱藏已熟記單字</span>
+          </label>
+          <button onclick="startQuizFromCurrent()" class="bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2">
+            <span>讀完了，立即出題測驗</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="study-empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
+        <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+          <i class="fa-solid fa-inbox"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-800 mb-1">目前篩選條件下沒有單字</h3>
+        <p class="text-sm text-slate-500 mb-4">試著切換其他程度、商務主題，或取消「隱藏已熟記單字」勾選。</p>
+        <button onclick="resetFilters()" class="px-4 py-2 bg-brand-600 text-white text-sm font-semibold rounded-xl hover:bg-brand-700 transition">
+          重設篩選條件
+        </button>
+      </div>
+
+      <!-- Subview A: Interactive Flashcard -->
+      <div id="flashcard-container" class="max-w-3xl mx-auto">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2 px-1">
+          <span id="fc-counter">單字 1 / 15</span>
+          <span>點擊卡片可翻面查看釋義、例句與搭配詞（支援鍵盤左右鍵切換、空白鍵翻面）</span>
+        </div>
+
+        <!-- 3D Card -->
+        <div class="perspective-1000 h-[420px] sm:h-[380px] w-full cursor-pointer select-none" onclick="flipFlashcard()">
+          <div id="flashcard-inner" class="relative w-full h-full transform-style-3d">
+            
+            <!-- FRONT OF CARD -->
+            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-10 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span id="fc-level-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">Advanced</span>
+                  <span id="fc-topic-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Mergers & Acquisitions</span>
+                </div>
+                <div class="flex items-center gap-2" onclick="event.stopPropagation()">
+                  <button id="fc-bookmark-btn" onclick="toggleCurrentBookmark()" class="w-10 h-10 rounded-full bg-slate-50 hover:bg-amber-50 border border-slate-200 flex items-center justify-center text-slate-400 transition" title="加入重點單字本">
+                    <i class="fa-solid fa-star text-lg"></i>
+                  </button>
+                  <button id="fc-master-btn" onclick="toggleCurrentMastered()" class="px-3.5 h-10 rounded-full bg-slate-50 hover:bg-emerald-50 border border-slate-200 flex items-center gap-1.5 text-xs font-bold text-slate-500 transition" title="標記為已熟記">
+                    <i class="fa-solid fa-check"></i>
+                    <span>標記熟記</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-center my-auto py-4">
+                <h2 id="fc-word" class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-3">due diligence</h2>
+                <div class="inline-flex items-center gap-3 bg-slate-100 px-4 py-1.5 rounded-full">
+                  <span id="fc-phonetic" class="text-sm sm:text-base font-mono text-slate-600">/DOO DIL-ih-juns/</span>
+                  <button onclick="event.stopPropagation(); speakText(currentWordObj.word)" class="w-8 h-8 rounded-full bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center shadow-sm transition" title="聆聽單字發音">
+                    <i class="fa-solid fa-volume-high text-xs"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-center text-xs font-medium text-slate-400 flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-rotate"></i> 點擊卡片任意處翻看詳細解析
+              </div>
+            </div>
+
+            <!-- BACK OF CARD -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-3xl shadow-lg p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                  <span id="fc-back-word" class="text-xl sm:text-2xl font-bold text-white mr-2">due diligence</span>
+                  <span id="fc-back-phonetic" class="text-xs font-mono text-indigo-300">/DOO DIL-ih-juns/</span>
+                </div>
+                <button onclick="event.stopPropagation(); speakText(currentWordObj.word)" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-volume-high"></i> 發音
+                </button>
+              </div>
+
+              <div class="space-y-4 my-auto py-2">
+                <!-- Definition -->
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider font-bold text-indigo-300 block mb-1">英文核心釋義 (Definition)</span>
+                  <p id="fc-definition" class="text-base sm:text-lg font-semibold text-white leading-snug">a careful check of a firm before buying it</p>
+                </div>
+
+                <!-- Collocations -->
+                <div>
+                  <span class="text-[11px] uppercase tracking-wider font-bold text-amber-300 block mb-1.5">多益高頻搭配詞 (Common Collocations)</span>
+                  <div id="fc-collocations" class="flex flex-wrap gap-2">
+                    <!-- Badges -->
+                  </div>
+                </div>
+
+                <!-- Example Sentence -->
+                <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[11px] uppercase tracking-wider font-bold text-emerald-300">商務情境例句 (Example)</span>
+                    <button onclick="event.stopPropagation(); speakText(currentWordObj.example)" class="text-xs text-emerald-300 hover:text-white flex items-center gap-1 transition">
+                      <i class="fa-solid fa-play"></i> 朗讀例句
+                    </button>
+                  </div>
+                  <p id="fc-example" class="text-sm sm:text-base text-slate-100 italic">"The buyers completed due diligence in six weeks."</p>
+                </div>
+              </div>
+
+              <div class="text-center text-xs text-indigo-300/70 pt-1">
+                再次點擊翻回正面
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Flashcard Navigation Bar -->
+        <div class="flex items-center justify-between mt-5 gap-3">
+          <button onclick="prevFlashcard()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm shadow-xs transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-chevron-left"></i> 上一個
+          </button>
+
+          <button onclick="shuffleFlashcards()" class="px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 font-semibold text-sm shadow-xs transition" title="隨機打亂順序">
+            <i class="fa-solid fa-shuffle"></i> <span class="hidden sm:inline ml-1">隨機洗牌</span>
+          </button>
+
+          <button onclick="nextFlashcard()" class="flex-1 sm:flex-none px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+            下一個 <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Subview B: Grid / List View -->
+      <div id="grid-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Cards injected via JS -->
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- PHASE 2: INTERACTIVE QUIZ VIEW             -->
+    <!-- ========================================== -->
+    <div id="quiz-view" class="hidden max-w-3xl mx-auto">
+      
+      <!-- Quiz Setup Screen -->
+      <div id="quiz-setup-screen" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10">
+        <div class="text-center max-w-lg mx-auto mb-8">
+          <div class="w-14 h-14 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h2 class="text-2xl font-extrabold text-slate-900 mb-2">多益單字實戰模擬測驗</h2>
+          <p class="text-sm text-slate-500">系統將依據您目前選擇的程度與商務主題自動出題，檢驗學習成效！</p>
+        </div>
+
+        <div class="space-y-5 max-w-md mx-auto">
+          <!-- Current Scope Summary -->
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-slate-400 block">目前測驗範圍</span>
+              <span id="quiz-scope-label" class="text-sm font-bold text-slate-800">全部程度・全部主題</span>
+            </div>
+            <span id="quiz-pool-count" class="px-3 py-1 bg-brand-100 text-brand-700 rounded-full text-xs font-extrabold">共 120 題庫</span>
+          </div>
+
+          <!-- Quiz Type Selector -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">選擇測驗題型</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="quiz-type" value="toeic" checked class="peer sr-only">
+                <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/50 transition">
+                  <div class="font-bold text-sm text-slate-900 mb-0.5">
+                    <i class="fa-solid fa-file-lines text-brand-600 mr-1"></i> TOEIC Part 5 填空
+                  </div>
+                  <p class="text-xs text-slate-500">商務情境句子克漏字，訓練語感與搭配詞</p>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="quiz-type" value="definition" class="peer sr-only">
+                <div class="p-3.5 rounded-xl border-2 border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-50/50 transition">
+                  <div class="font-bold text-sm text-slate-900 mb-0.5">
+                    <i class="fa-solid fa-spell-check text-indigo-600 mr-1"></i> 英英釋義選字
+                  </div>
+                  <p class="text-xs text-slate-500">根據英文定義選出正確單字，強化精準理解</p>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Question Count Selector -->
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">測驗題數</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="quiz-count" value="5" class="peer sr-only">
+                <div class="py-2.5 text-center rounded-xl border border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white font-bold text-sm transition">5 題 (快測)</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quiz-count" value="10" checked class="peer sr-only">
+                <div class="py-2.5 text-center rounded-xl border border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white font-bold text-sm transition">10 題 (標準)</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="quiz-count" value="15" class="peer sr-only">
+                <div class="py-2.5 text-center rounded-xl border border-slate-200 peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-checked:text-white font-bold text-sm transition">15 題 (完整)</div>
+              </label>
+            </div>
+          </div>
+
+          <button onclick="beginQuiz()" class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition text-base flex items-center justify-center gap-2 mt-4">
+            <i class="fa-solid fa-play"></i> 開始作答
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Quiz Screen -->
+      <div id="quiz-active-screen" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10">
+        <!-- Top Quiz Progress -->
+        <div class="flex items-center justify-between mb-3">
+          <span id="quiz-q-progress" class="text-xs font-extrabold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">第 1 / 10 題</span>
+          <span id="quiz-q-topic" class="text-xs font-medium text-slate-400">Mergers & Acquisitions</span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-6">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <!-- Question Stem -->
+        <div class="mb-6">
+          <span id="quiz-q-instruction" class="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2">請選出最適合填入空格的商務單字：</span>
+          <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-5 sm:p-6">
+            <p id="quiz-q-text" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed">
+              The firm began _______ before signing the deal.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Multiple Choice Options -->
+        <div id="quiz-options-container" class="space-y-3 mb-6">
+          <!-- Options injected via JS -->
+        </div>
+
+        <!-- Instant Explanation Box (Hidden until answered) -->
+        <div id="quiz-feedback-box" class="hidden rounded-2xl p-5 mb-6 border transition-all">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div class="flex items-center gap-2">
+              <span id="quiz-feedback-icon" class="text-xl"></span>
+              <h4 id="quiz-feedback-title" class="font-extrabold text-base">答對了！</h4>
+            </div>
+            <button id="quiz-speak-ans-btn" class="text-xs font-bold px-3 py-1 rounded-full bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 flex items-center gap-1.5 shadow-2xs">
+              <i class="fa-solid fa-volume-high text-brand-600"></i> 聆聽發音
+            </button>
+          </div>
+          <div class="text-sm space-y-1.5 text-slate-700 mt-3 pt-3 border-t border-slate-200/60">
+            <p><strong class="text-slate-900">正解單字：</strong> <span id="fb-word" class="font-bold text-brand-700"></span> <span id="fb-phonetic" class="font-mono text-xs text-slate-500"></span></p>
+            <p><strong class="text-slate-900">英文釋義：</strong> <span id="fb-def"></span></p>
+            <p><strong class="text-slate-900">常見搭配詞：</strong> <span id="fb-colloc" class="text-indigo-700 font-medium"></span></p>
+            <p><strong class="text-slate-900">完整例句：</strong> <span id="fb-example" class="italic text-slate-600"></span></p>
+          </div>
+        </div>
+
+        <!-- Next / Finish Button -->
+        <div class="flex justify-end">
+          <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-sm transition flex items-center gap-2">
+            <span>下一題</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Result Summary Screen -->
+      <div id="quiz-result-screen" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10 text-center">
+        <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">測驗完成！</h2>
+        <p class="text-sm text-slate-500 mb-6">以下是本次多益實戰測驗的成績統計與錯題分析</p>
+
+        <!-- Score Cards -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-md mx-auto mb-8">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <span class="text-xs font-bold text-slate-400 block mb-1">總得分</span>
+            <span id="res-score" class="text-2xl sm:text-3xl font-extrabold text-brand-600">80</span>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <span class="text-xs font-bold text-slate-400 block mb-1">答對題數</span>
+            <span id="res-correct" class="text-2xl sm:text-3xl font-extrabold text-emerald-600">8/10</span>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <span class="text-xs font-bold text-slate-400 block mb-1">正確率</span>
+            <span id="res-accuracy" class="text-2xl sm:text-3xl font-extrabold text-slate-800">80%</span>
+          </div>
+        </div>
+
+        <!-- Missed Words Section -->
+        <div id="res-missed-container" class="text-left max-w-xl mx-auto mb-8 bg-rose-50/70 border border-rose-200 rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-extrabold text-rose-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-exclamation"></i> 本次答錯單字 (<span id="res-missed-count">0</span>)
+            </h3>
+            <button onclick="addAllMissedToBookmarks()" class="text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-lg transition shadow-2xs">
+              <i class="fa-solid fa-star mr-1"></i> 全部加入重點單字本
+            </button>
+          </div>
+          <ul id="res-missed-list" class="space-y-2 text-sm">
+            <!-- Missed items injected -->
+          </ul>
+        </div>
+
+        <!-- Result Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="retake-missed-btn" onclick="retakeMissedWords()" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-rotate-right"></i> 僅針對錯題重測
+          </button>
+          <button onclick="resetQuizToSetup()" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-redo"></i> 再測一次
+          </button>
+          <button onclick="switchMode('study')" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+            返回單字學習
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5">
+    <i class="fa-solid fa-circle-info text-brand-400"></i>
+    <span id="toast-msg">提示訊息</span>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: EXTENSION & STUDY TIPS (延伸建議) -->
+  <!-- ========================================== -->
+  <div id="tips-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-slate-200 p-6 sm:p-8">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-rocket text-brand-600"></i> 多益單字學習網站：進階延伸功能建議
+        </h3>
+        <button onclick="closeModal('tips-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      
+      <div class="py-5 space-y-4 text-sm text-slate-600 leading-relaxed">
+        <p class="font-medium text-slate-800">除了目前內建的「先看單字卡／清單」與「Part 5 實戰測驗・錯題重測」之外，若要讓學習效果最大化，建議未來可以往以下 5 個方向延伸：</p>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+            <h4 class="font-bold text-indigo-950 mb-1"><i class="fa-solid fa-brain text-indigo-600 mr-1.5"></i>1. SM-2 間隔重複演算法 (SRS)</h4>
+            <p class="text-xs text-indigo-900/80">像 Anki 一樣根據遺忘曲線自動排程，答錯的單字 10 分鐘後再出現，熟記的單字改為 3 天、7 天、30 天後複習。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+            <h4 class="font-bold text-emerald-950 mb-1"><i class="fa-solid fa-headphones text-emerald-600 mr-1.5"></i>2. 多國口音聽力辨識 (Part 1-4)</h4>
+            <p class="text-xs text-emerald-900/80">多益聽力包含美、英、加、澳四國口音，可切換語音引擎口音進行「聽音拼字」或「聽例句選義」訓練。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100">
+            <h4 class="font-bold text-amber-950 mb-1"><i class="fa-solid fa-puzzle-piece text-amber-600 mr-1.5"></i>3. 詞性變化家族 (Word Families)</h4>
+            <p class="text-xs text-amber-900/80">針對多益 Part 5 最愛考的詞性題（如 negotiate / negotiation / negotiable），自動列出同字根的名詞、動詞與形容詞。</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100">
+            <h4 class="font-bold text-rose-950 mb-1"><i class="fa-solid fa-newspaper text-rose-600 mr-1.5"></i>4. Part 7 商務書信情境短文</h4>
+            <p class="text-xs text-rose-900/80">將同一個主題的 5 個單字串連成一篇商務 Email 或公告（雙篇閱讀），訓練在長篇文章中快速抓重點的能力。</p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200">
+          <h4 class="font-bold text-slate-800 mb-1"><i class="fa-solid fa-file-csv text-slate-600 mr-1.5"></i>5. 支援完整 1,400 字庫批次匯入</h4>
+          <p class="text-xs text-slate-600">您已經上傳了 3 份完整的 PDF 單字包（共計 1,400 個單字），本網站已內建代表性精選題庫，您也可以隨時點擊右上角的「匯入單字」貼上 JSON 資料擴充！</p>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex justify-end">
+        <button onclick="closeModal('tips-modal')" class="px-5 py-2.5 bg-brand-600 text-white font-bold rounded-xl text-sm hover:bg-brand-700 transition">
+          我知道了，開始學習
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: IMPORT CUSTOM JSON VOCAB          -->
+  <!-- ========================================== -->
+  <div id="import-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 p-6 sm:p-8">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <h3 class="text-lg font-extrabold text-slate-900">匯入自訂多益單字 (JSON 格式)</h3>
+        <button onclick="closeModal('import-modal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="py-4 space-y-3">
+        <p class="text-xs text-slate-500">請貼上符合以下格式的 JSON 陣列，即可新增至您的本地題庫中：</p>
+        <textarea id="import-json-input" rows="7" class="w-full font-mono text-xs bg-slate-50 border border-slate-300 rounded-xl p-3 focus:ring-brand-500 focus:border-brand-500" placeholder='[
+  {
+    "level": "Advanced",
+    "topic": "Mergers & Acquisitions",
+    "word": "synergy",
+    "phonetic": "/SIN-ur-jee/",
+    "definition": "added value from combining two firms",
+    "example": "The merger promised clear synergy.",
+    "collocations": ["realize synergy", "cost synergy"],
+    "question": "The buyers cited _______ to justify the price.",
+    "answer": "synergy"
+  }
+]'></textarea>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('import-modal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold hover:bg-slate-200">取消</button>
+        <button onclick="importCustomWords()" class="px-5 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold hover:bg-brand-700">確認匯入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC               -->
+  <!-- ========================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. CURATED TOEIC VOCABULARY DATASET (Extracted from the 3 Uploaded PDFs)
+    // -------------------------------------------------------------------------
+    const INITIAL_VOCAB_DATA = [
+      // === LEVEL: INTERMEDIATE (中級) ===
+      {
+        id: "int-1-1", level: "Intermediate", topic: "Business Meetings (商務會議)",
+        word: "agenda", phonetic: "/uh-JEN-duh/",
+        definition: "a list of items to discuss at a meeting",
+        example: "The agenda lists five discussion items.",
+        collocations: ["set an agenda", "agenda item"],
+        question: "All attendees received the _______ before the meeting.",
+        answer: "agenda"
+      },
+      {
+        id: "int-1-2", level: "Intermediate", topic: "Business Meetings (商務會議)",
+        word: "minutes", phonetic: "/MIN-its/",
+        definition: "the official written record of a meeting",
+        example: "She typed the minutes right after the meeting ended.",
+        collocations: ["take minutes", "approve the minutes"],
+        question: "The secretary recorded the _______ of the meeting.",
+        answer: "minutes"
+      },
+      {
+        id: "int-1-3", level: "Intermediate", topic: "Business Meetings (商務會議)",
+        word: "postpone", phonetic: "/pohst-POHN/",
+        definition: "to move an event to a later time",
+        example: "They postponed the launch until May.",
+        collocations: ["postpone a meeting", "postpone a decision"],
+        question: "The director _______ the meeting until Friday.",
+        answer: "postponed"
+      },
+      {
+        id: "int-1-4", level: "Intermediate", topic: "Business Meetings (商務會議)",
+        word: "facilitate", phonetic: "/fuh-SIL-ih-tayt/",
+        definition: "to make a process easier or smoother",
+        example: "The consultant facilitated the discussion.",
+        collocations: ["facilitate a workshop", "facilitate communication"],
+        question: "A neutral moderator will _______ the session.",
+        answer: "facilitate"
+      },
+      {
+        id: "int-1-5", level: "Intermediate", topic: "Business Meetings (商務會議)",
+        word: "adjourn", phonetic: "/uh-JURN/",
+        definition: "to end a meeting formally",
+        example: "The meeting adjourned at noon.",
+        collocations: ["adjourn a meeting", "adjourn until Monday"],
+        question: "The chair _______ the meeting an hour early.",
+        answer: "adjourned"
+      },
+      {
+        id: "int-1-6", level: "Intermediate", topic: "Business Meetings (商務會議)",
+        word: "consensus", phonetic: "/kun-SEN-sus/",
+        definition: "general agreement within a group",
+        example: "We reached consensus after a long debate.",
+        collocations: ["reach consensus", "build consensus"],
+        question: "The team finally reached _______ on the budget.",
+        answer: "consensus"
+      },
+      {
+        id: "int-3-1", level: "Intermediate", topic: "Contracts & Agreements (合約與協議)",
+        word: "signatory", phonetic: "/SIG-nuh-tor-ee/",
+        definition: "a person who signs a document",
+        example: "Each signatory must print their name.",
+        collocations: ["an authorized signatory", "sole signatory"],
+        question: "Only an approved _______ may sign the form.",
+        answer: "signatory"
+      },
+      {
+        id: "int-3-2", level: "Intermediate", topic: "Contracts & Agreements (合約與協議)",
+        word: "terminate", phonetic: "/TER-mih-nayt/",
+        definition: "to end a contract officially",
+        example: "Either side may terminate with notice.",
+        collocations: ["terminate a contract", "terminate early"],
+        question: "The firm may _______ the deal if payments stop.",
+        answer: "terminate"
+      },
+      {
+        id: "int-3-3", level: "Intermediate", topic: "Contracts & Agreements (合約與協議)",
+        word: "amend", phonetic: "/uh-MEND/",
+        definition: "to change a document slightly",
+        example: "They amended the contract in March.",
+        collocations: ["amend a clause", "amended version"],
+        question: "The parties agreed to _______ section four.",
+        answer: "amend"
+      },
+      {
+        id: "int-3-4", level: "Intermediate", topic: "Contracts & Agreements (合約與協議)",
+        word: "binding", phonetic: "/BYN-ding/",
+        definition: "legally forcing someone to act",
+        example: "The signed deal is legally binding.",
+        collocations: ["a binding agreement", "legally binding"],
+        question: "Once signed, the contract becomes legally _______.",
+        answer: "binding"
+      },
+      {
+        id: "int-3-5", level: "Intermediate", topic: "Contracts & Agreements (合約與協議)",
+        word: "confidentiality", phonetic: "/kon-fih-den-shee-AL-ih-tee/",
+        definition: "keeping information private",
+        example: "The staff signed a confidentiality agreement.",
+        collocations: ["confidentiality clause", "breach confidentiality"],
+        question: "All consultants must sign a _______ form.",
+        answer: "confidentiality"
+      },
+      {
+        id: "int-5-1", level: "Intermediate", topic: "Banking & Payments (銀行與付款)",
+        word: "overdraft", phonetic: "/OH-ver-draft/",
+        definition: "spending more than the account holds",
+        example: "The firm arranged an overdraft facility.",
+        collocations: ["an overdraft facility", "go into overdraft"],
+        question: "The bank approved a small _______ for the firm.",
+        answer: "overdraft"
+      },
+      {
+        id: "int-5-2", level: "Intermediate", topic: "Banking & Payments (銀行與付款)",
+        word: "installment", phonetic: "/in-STAWL-munt/",
+        definition: "one of a series of regular payments",
+        example: "Pay the loan in monthly installments.",
+        collocations: ["monthly installments", "pay in installments"],
+        question: "The final _______ is due in December.",
+        answer: "installment"
+      },
+      {
+        id: "int-5-3", level: "Intermediate", topic: "Banking & Payments (銀行與付款)",
+        word: "remittance", phonetic: "/rih-MIT-uns/",
+        definition: "money sent as a payment",
+        example: "Send the remittance with the order number.",
+        collocations: ["a remittance advice", "send a remittance"],
+        question: "The _______ arrived without a reference number.",
+        answer: "remittance"
+      },
+      {
+        id: "int-5-4", level: "Intermediate", topic: "Banking & Payments (銀行與付款)",
+        word: "outstanding", phonetic: "/owt-STAN-ding/",
+        definition: "still owed or unpaid",
+        example: "Two invoices are still outstanding.",
+        collocations: ["an outstanding balance", "outstanding debts"],
+        question: "The _______ balance must be cleared by June.",
+        answer: "outstanding"
+      },
+      {
+        id: "int-15-1", level: "Intermediate", topic: "Human Resources & Recruiting (人資與招募)",
+        word: "shortlist", phonetic: "/SHORT-list/",
+        definition: "a small final list of candidates",
+        example: "She made the shortlist for the post.",
+        collocations: ["make the shortlist", "draw up a shortlist"],
+        question: "Five candidates were placed on the _______.",
+        answer: "shortlist"
+      },
+      {
+        id: "int-15-2", level: "Intermediate", topic: "Human Resources & Recruiting (人資與招募)",
+        word: "probation", phonetic: "/proh-BAY-shun/",
+        definition: "a trial period for new staff",
+        example: "He passed his probation in March.",
+        collocations: ["a probation period", "on probation"],
+        question: "New hires serve a three-month _______.",
+        answer: "probation"
+      },
+      {
+        id: "int-15-3", level: "Intermediate", topic: "Human Resources & Recruiting (人資與招募)",
+        word: "remuneration", phonetic: "/rih-myoo-nuh-RAY-shun/",
+        definition: "total pay for work done",
+        example: "The contract lists the remuneration.",
+        collocations: ["a remuneration package", "annual remuneration"],
+        question: "The ad states the _______ for the post.",
+        answer: "remuneration"
+      },
+      {
+        id: "int-15-4", level: "Intermediate", topic: "Human Resources & Recruiting (人資與招募)",
+        word: "turnover", phonetic: "/TURN-oh-ver/",
+        definition: "the rate at which staff leave",
+        example: "Staff turnover fell after the raise.",
+        collocations: ["high turnover", "reduce turnover"],
+        question: "The HR team studied the causes of _______.",
+        answer: "turnover"
+      },
+      {
+        id: "int-15-5", level: "Intermediate", topic: "Human Resources & Recruiting (人資與招募)",
+        word: "onboarding", phonetic: "/ON-bor-ding/",
+        definition: "the process of welcoming new staff",
+        example: "Onboarding takes one week.",
+        collocations: ["an onboarding program", "onboarding checklist"],
+        question: "The _______ session covers safety rules.",
+        answer: "onboarding"
+      },
+
+      // === LEVEL: UPPER-INTERMEDIATE (中高級) ===
+      {
+        id: "uint-1-1", level: "Upper-Intermediate", topic: "Negotiations & Bargaining (商業談判與議價)",
+        word: "compromise", phonetic: "/KOM-pruh-myz/",
+        definition: "an agreement in which each side gives up something",
+        example: "Both firms reached a compromise on the delivery date.",
+        collocations: ["reach a compromise", "a fair compromise"],
+        question: "After long talks, the two sides reached a _______.",
+        answer: "compromise"
+      },
+      {
+        id: "uint-1-2", level: "Upper-Intermediate", topic: "Negotiations & Bargaining (商業談判與議價)",
+        word: "leverage", phonetic: "/LEV-er-ij/",
+        definition: "the power to influence the other side in a deal",
+        example: "The supplier used its low prices as leverage.",
+        collocations: ["bargaining leverage", "leverage over a supplier"],
+        question: "The buyer had little _______ in the price talks.",
+        answer: "leverage"
+      },
+      {
+        id: "uint-1-3", level: "Upper-Intermediate", topic: "Negotiations & Bargaining (商業談判與議價)",
+        word: "concession", phonetic: "/kun-SESH-un/",
+        definition: "something you give up to reach an agreement",
+        example: "We made a concession on the payment terms.",
+        collocations: ["make a concession", "a major concession"],
+        question: "The union won several _______ from management.",
+        answer: "concessions"
+      },
+      {
+        id: "uint-1-4", level: "Upper-Intermediate", topic: "Negotiations & Bargaining (商業談判與議價)",
+        word: "counterpart", phonetic: "/KOWN-ter-part/",
+        definition: "the person in the same role on the other side",
+        example: "She negotiated with her counterpart at the rival firm.",
+        collocations: ["meet one's counterpart", "her counterpart in Paris"],
+        question: "Our director signed the deal with his _______ in Tokyo.",
+        answer: "counterpart"
+      },
+      {
+        id: "uint-1-5", level: "Upper-Intermediate", topic: "Negotiations & Bargaining (商業談判與議價)",
+        word: "stipulate", phonetic: "/STIP-yuh-layt/",
+        definition: "to state a requirement clearly in a contract",
+        example: "The contract stipulates a 30-day delivery period.",
+        collocations: ["stipulate a deadline", "as stipulated in the lease"],
+        question: "The lease _______ that rent is due on the first.",
+        answer: "stipulates"
+      },
+      {
+        id: "uint-1-6", level: "Upper-Intermediate", topic: "Negotiations & Bargaining (商業談判與議價)",
+        word: "retract", phonetic: "/rih-TRAKT/",
+        definition: "to take back an offer or statement",
+        example: "The seller retracted the offer after the audit.",
+        collocations: ["retract an offer", "retract a statement"],
+        question: "The company _______ its bid before the deadline.",
+        answer: "retracted"
+      },
+      {
+        id: "uint-3-1", level: "Upper-Intermediate", topic: "Finance & Budgeting (財務與預算規劃)",
+        word: "expenditure", phonetic: "/ik-SPEN-dih-chur/",
+        definition: "money spent by a company",
+        example: "Travel expenditure fell by ten percent.",
+        collocations: ["annual expenditure", "cut expenditure"],
+        question: "The report listed every _______ for the quarter.",
+        answer: "expenditure"
+      },
+      {
+        id: "uint-3-2", level: "Upper-Intermediate", topic: "Finance & Budgeting (財務與預算規劃)",
+        word: "overhead", phonetic: "/OH-ver-hed/",
+        definition: "regular costs of running a business",
+        example: "Moving to a smaller office cut overhead.",
+        collocations: ["cut overhead", "overhead costs"],
+        question: "Rent and utilities are part of the company's _______.",
+        answer: "overhead"
+      },
+      {
+        id: "uint-3-3", level: "Upper-Intermediate", topic: "Finance & Budgeting (財務與預算規劃)",
+        word: "reimbursement", phonetic: "/ree-im-BURS-munt/",
+        definition: "money paid back for expenses you covered",
+        example: "She claimed reimbursement for the conference fee.",
+        collocations: ["claim reimbursement", "travel reimbursement"],
+        question: "Staff can claim _______ for travel costs.",
+        answer: "reimbursement"
+      },
+      {
+        id: "uint-3-4", level: "Upper-Intermediate", topic: "Finance & Budgeting (財務與預算規劃)",
+        word: "disbursement", phonetic: "/dis-BURS-munt/",
+        definition: "a payment made from a fund",
+        example: "The first disbursement was released in June.",
+        collocations: ["a loan disbursement", "monthly disbursements"],
+        question: "The bank released the first _______ of the loan.",
+        answer: "disbursement"
+      },
+      {
+        id: "uint-3-5", level: "Upper-Intermediate", topic: "Finance & Budgeting (財務與預算規劃)",
+        word: "break even", phonetic: "/BRAYK EE-vun/",
+        definition: "to earn exactly as much as you spent",
+        example: "The new cafe should break even by June.",
+        collocations: ["break even on a project", "the break-even point"],
+        question: "The store expects to _______ within six months.",
+        answer: "break even"
+      },
+      {
+        id: "uint-7-1", level: "Upper-Intermediate", topic: "Logistics & Supply Chain (物流與供應鏈)",
+        word: "consignment", phonetic: "/kun-SYN-munt/",
+        definition: "a batch of goods sent to one place",
+        example: "The consignment arrived damaged.",
+        collocations: ["a consignment of goods", "dispatch a consignment"],
+        question: "The dock workers unloaded the _______ early.",
+        answer: "consignment"
+      },
+      {
+        id: "uint-7-2", level: "Upper-Intermediate", topic: "Logistics & Supply Chain (物流與供應鏈)",
+        word: "procurement", phonetic: "/proh-KUR-munt/",
+        definition: "the buying of goods for a company",
+        example: "Procurement negotiated a better steel price.",
+        collocations: ["a procurement officer", "the procurement process"],
+        question: "The _______ team sourced cheaper components.",
+        answer: "procurement"
+      },
+      {
+        id: "uint-7-3", level: "Upper-Intermediate", topic: "Logistics & Supply Chain (物流與供應鏈)",
+        word: "replenishment", phonetic: "/rih-PLEN-ish-munt/",
+        definition: "restocking used or sold goods",
+        example: "Automatic replenishment keeps shelves full.",
+        collocations: ["stock replenishment", "a replenishment order"],
+        question: "The system triggers a _______ order when stock is low.",
+        answer: "replenishment"
+      },
+      {
+        id: "uint-7-4", level: "Upper-Intermediate", topic: "Logistics & Supply Chain (物流與供應鏈)",
+        word: "bill of lading", phonetic: "/bil uv LAY-ding/",
+        definition: "a document listing shipped goods",
+        example: "Sign the bill of lading at the dock.",
+        collocations: ["issue a bill of lading", "clean bill of lading"],
+        question: "The captain signed the _______ before sailing.",
+        answer: "bill of lading"
+      },
+      {
+        id: "uint-14-1", level: "Upper-Intermediate", topic: "Quality Assurance & Standards (品質保證與標準)",
+        word: "calibrate", phonetic: "/KAL-ih-brayt/",
+        definition: "to adjust a device to be accurate",
+        example: "They calibrate the scales each morning.",
+        collocations: ["calibrate a device", "recalibrate instruments"],
+        question: "Technicians _______ the sensors every week.",
+        answer: "calibrate"
+      },
+      {
+        id: "uint-14-2", level: "Upper-Intermediate", topic: "Quality Assurance & Standards (品質保證與標準)",
+        word: "nonconformance", phonetic: "/non-kun-FOR-muns/",
+        definition: "failure to meet a set standard",
+        example: "Each nonconformance is recorded and fixed.",
+        collocations: ["a nonconformance report", "log nonconformance"],
+        question: "The auditor noted a _______ in the batch.",
+        answer: "nonconformance"
+      },
+      {
+        id: "uint-14-3", level: "Upper-Intermediate", topic: "Quality Assurance & Standards (品質保證與標準)",
+        word: "traceability", phonetic: "/tray-suh-BIL-ih-tee/",
+        definition: "the ability to track a product's history",
+        example: "Full traceability helps recall faulty batches.",
+        collocations: ["product traceability", "ensure traceability"],
+        question: "The system provides _______ for every item.",
+        answer: "traceability"
+      },
+
+      // === LEVEL: ADVANCED (高級) ===
+      {
+        id: "adv-1-1", level: "Advanced", topic: "Mergers & Acquisitions (企業併購策略)",
+        word: "due diligence", phonetic: "/DOO DIL-ih-juns/",
+        definition: "a careful check of a firm before buying it",
+        example: "The buyers completed due diligence in six weeks.",
+        collocations: ["conduct due diligence", "thorough due diligence"],
+        question: "The firm began _______ before signing the deal.",
+        answer: "due diligence"
+      },
+      {
+        id: "adv-1-2", level: "Advanced", topic: "Mergers & Acquisitions (企業併購策略)",
+        word: "leveraged buyout", phonetic: "/LEV-ur-ijd BYE-out/",
+        definition: "buying a firm mostly with borrowed money",
+        example: "The leveraged buyout saddled the firm with debt.",
+        collocations: ["a leveraged buyout", "complete a buyout"],
+        question: "The fund arranged a _______ of the target.",
+        answer: "leveraged buyout"
+      },
+      {
+        id: "adv-1-3", level: "Advanced", topic: "Mergers & Acquisitions (企業併購策略)",
+        word: "goodwill", phonetic: "/good-WIL/",
+        definition: "the extra paid above a firm's net asset value",
+        example: "Half the price was booked as goodwill.",
+        collocations: ["book goodwill", "goodwill impairment"],
+        question: "The deal created large _______ on the balance sheet.",
+        answer: "goodwill"
+      },
+      {
+        id: "adv-1-4", level: "Advanced", topic: "Mergers & Acquisitions (企業併購策略)",
+        word: "tender offer", phonetic: "/TEN-dur AW-fur/",
+        definition: "a public bid to buy shareholders' stock",
+        example: "The tender offer valued each share at forty dollars.",
+        collocations: ["make a tender offer", "launch a tender offer"],
+        question: "The bidder filed a _______ for the shares.",
+        answer: "tender offer"
+      },
+      {
+        id: "adv-1-5", level: "Advanced", topic: "Mergers & Acquisitions (企業併購策略)",
+        word: "hostile takeover", phonetic: "/HOS-tyl TAYK-oh-vur/",
+        definition: "buying a firm against its board's wishes",
+        example: "The board fought off a hostile takeover.",
+        collocations: ["fight a hostile takeover", "a hostile takeover bid"],
+        question: "The CEO resisted a _______ attempt.",
+        answer: "hostile takeover"
+      },
+      {
+        id: "adv-1-6", level: "Advanced", topic: "Mergers & Acquisitions (企業併購策略)",
+        word: "synergy", phonetic: "/SIN-ur-jee/",
+        definition: "added value from combining two firms",
+        example: "The merger promised clear synergy.",
+        collocations: ["realize synergy", "cost synergy"],
+        question: "The buyers cited _______ to justify the price.",
+        answer: "synergy"
+      },
+      {
+        id: "adv-1-7", level: "Advanced", topic: "Mergers & Acquisitions (企業併購策略)",
+        word: "divestiture", phonetic: "/dye-VES-tih-chur/",
+        definition: "the sale of a business unit",
+        example: "The divestiture raised cash for new projects.",
+        collocations: ["a planned divestiture", "force a divestiture"],
+        question: "The regulator demanded a _______ of the unit.",
+        answer: "divestiture"
+      },
+      {
+        id: "adv-2-1", level: "Advanced", topic: "Corporate Governance (公司治理與合規)",
+        word: "fiduciary", phonetic: "/fih-DOO-shee-air-ee/",
+        definition: "a duty to act in another's best interest",
+        example: "Directors owe a fiduciary duty to shareholders.",
+        collocations: ["a fiduciary duty", "fiduciary responsibility"],
+        question: "Board members have a _______ duty to the firm.",
+        answer: "fiduciary"
+      },
+      {
+        id: "adv-2-2", level: "Advanced", topic: "Corporate Governance (公司治理與合規)",
+        word: "quorum", phonetic: "/KWOR-um/",
+        definition: "the minimum number needed to hold a vote",
+        example: "The meeting lacked a quorum.",
+        collocations: ["reach a quorum", "lack a quorum"],
+        question: "The session was delayed for lack of _______.",
+        answer: "quorum"
+      },
+      {
+        id: "adv-2-3", level: "Advanced", topic: "Corporate Governance (公司治理與合規)",
+        word: "whistleblower", phonetic: "/HWIS-ul-bloh-ur/",
+        definition: "a person who reports wrongdoing",
+        example: "A whistleblower exposed the fraud.",
+        collocations: ["protect a whistleblower", "a whistleblower policy"],
+        question: "The firm strengthened its _______ rules.",
+        answer: "whistleblower"
+      },
+      {
+        id: "adv-2-4", level: "Advanced", topic: "Corporate Governance (公司治理與合規)",
+        word: "embezzlement", phonetic: "/em-BEZ-ul-munt/",
+        definition: "stealing money one is trusted with",
+        example: "The clerk was jailed for embezzlement.",
+        collocations: ["accuse of embezzlement", "an embezzlement scheme"],
+        question: "The audit revealed years of _______.",
+        answer: "embezzlement"
+      },
+      {
+        id: "adv-2-5", level: "Advanced", topic: "Corporate Governance (公司治理與合規)",
+        word: "kickback", phonetic: "/KIK-bak/",
+        definition: "a secret payment for favorable treatment",
+        example: "The manager demanded a kickback.",
+        collocations: ["accept a kickback", "a kickback scheme"],
+        question: "The probe uncovered a _______ ring.",
+        answer: "kickback"
+      },
+      {
+        id: "adv-3-1", level: "Advanced", topic: "Financial Markets & Investment (金融市場與投資)",
+        word: "volatility", phonetic: "/vol-uh-TIL-ih-tee/",
+        definition: "how sharply prices move up and down",
+        example: "Market volatility spiked after the news.",
+        collocations: ["market volatility", "high volatility"],
+        question: "Traders braced for further _______.",
+        answer: "volatility"
+      },
+      {
+        id: "adv-3-2", level: "Advanced", topic: "Financial Markets & Investment (金融市場與投資)",
+        word: "liquidity", phonetic: "/lih-KWID-ih-tee/",
+        definition: "how easily an asset can be sold for cash",
+        example: "Blue-chip stocks offer high liquidity.",
+        collocations: ["market liquidity", "cash liquidity"],
+        question: "The crisis drained _______.",
+        answer: "liquidity"
+      },
+      {
+        id: "adv-3-3", level: "Advanced", topic: "Financial Markets & Investment (金融市場與投資)",
+        word: "derivative", phonetic: "/dih-RIV-uh-tiv/",
+        definition: "a contract whose value comes from an asset",
+        example: "They use derivatives to hedge currency risk.",
+        collocations: ["a derivative contract", "trade derivatives"],
+        question: "The bank trades complex _______.",
+        answer: "derivatives"
+      },
+      {
+        id: "adv-3-4", level: "Advanced", topic: "Financial Markets & Investment (金融市場與投資)",
+        word: "prospectus", phonetic: "/pruh-SPEK-tus/",
+        definition: "a formal document describing an offering",
+        example: "The prospectus was filed before the listing.",
+        collocations: ["file a prospectus", "an offering prospectus"],
+        question: "Investors read the _______ before buying.",
+        answer: "prospectus"
+      },
+      {
+        id: "adv-3-5", level: "Advanced", topic: "Financial Markets & Investment (金融市場與投資)",
+        word: "underwrite", phonetic: "/UN-der-ryt/",
+        definition: "to guarantee the sale of new securities",
+        example: "Two banks will underwrite the offering.",
+        collocations: ["underwrite an issue", "an underwriting fee"],
+        question: "The banks agreed to _______ the shares.",
+        answer: "underwrite"
+      },
+      {
+        id: "adv-10-1", level: "Advanced", topic: "Data Privacy & Cybersecurity (數據隱私與資安)",
+        word: "encryption", phonetic: "/en-KRIP-shun/",
+        definition: "scrambling data so only approved users read it",
+        example: "All files are protected by encryption.",
+        collocations: ["data encryption", "strong encryption"],
+        question: "The bank relies on _______ for security.",
+        answer: "encryption"
+      },
+      {
+        id: "adv-10-2", level: "Advanced", topic: "Data Privacy & Cybersecurity (數據隱私與資安)",
+        word: "authentication", phonetic: "/aw-then-tih-KAY-shun/",
+        definition: "proving a user is who they claim",
+        example: "Two-factor authentication adds security.",
+        collocations: ["two-factor authentication", "user authentication"],
+        question: "The system requires _______.",
+        answer: "authentication"
+      },
+      {
+        id: "adv-10-3", level: "Advanced", topic: "Data Privacy & Cybersecurity (數據隱私與資安)",
+        word: "phishing", phonetic: "/FISH-ing/",
+        definition: "tricking people into revealing data",
+        example: "A phishing email fooled several staff.",
+        collocations: ["a phishing attack", "phishing email"],
+        question: "Staff are trained to spot _______.",
+        answer: "phishing"
+      },
+      {
+        id: "adv-10-4", level: "Advanced", topic: "Data Privacy & Cybersecurity (數據隱私與資安)",
+        word: "anonymize", phonetic: "/uh-NON-uh-myz/",
+        definition: "to remove identifying details from data",
+        example: "They anonymize the records before analysis.",
+        collocations: ["anonymize data", "fully anonymized"],
+        question: "The team will _______ the survey results.",
+        answer: "anonymize"
+      },
+      {
+        id: "adv-10-5", level: "Advanced", topic: "Data Privacy & Cybersecurity (數據隱私與資安)",
+        word: "vulnerability", phonetic: "/vul-ner-uh-BIL-ih-tee/",
+        definition: "a weakness an attacker can use",
+        example: "The patch fixes a known vulnerability.",
+        collocations: ["a security vulnerability", "exploit a vulnerability"],
+        question: "The scan found a _______.",
+        answer: "vulnerability"
+      },
+      {
+        id: "adv-20-1", level: "Advanced", topic: "Business Law & Contracts (商事法與契約條款)",
+        word: "indemnify", phonetic: "/in-DEM-nih-fye/",
+        definition: "to protect another party from loss",
+        example: "The seller agreed to indemnify the buyer.",
+        collocations: ["indemnify against", "indemnify a party"],
+        question: "The contract will _______ the buyer against claims.",
+        answer: "indemnify"
+      },
+      {
+        id: "adv-20-2", level: "Advanced", topic: "Business Law & Contracts (商事法與契約條款)",
+        word: "arbitration", phonetic: "/ar-bih-TRAY-shun/",
+        definition: "settling a dispute with a neutral judge",
+        example: "They chose arbitration over a trial.",
+        collocations: ["go to arbitration", "binding arbitration"],
+        question: "The parties agreed to _______.",
+        answer: "arbitration"
+      },
+      {
+        id: "adv-20-3", level: "Advanced", topic: "Business Law & Contracts (商事法與契約條款)",
+        word: "jurisdiction", phonetic: "/joor-is-DIK-shun/",
+        definition: "the area where a court has power",
+        example: "The case falls under local jurisdiction.",
+        collocations: ["within a jurisdiction", "outside a jurisdiction"],
+        question: "The court claimed _______ over the case.",
+        answer: "jurisdiction"
+      },
+      {
+        id: "adv-20-4", level: "Advanced", topic: "Business Law & Contracts (商事法與契約條款)",
+        word: "infringement", phonetic: "/in-FRINJ-munt/",
+        definition: "the violation of a right or patent",
+        example: "The suit claimed patent infringement.",
+        collocations: ["patent infringement", "a copyright infringement"],
+        question: "The court ruled it was an _______.",
+        answer: "infringement"
+      },
+      {
+        id: "adv-20-5", level: "Advanced", topic: "Business Law & Contracts (商事法與契約條款)",
+        word: "force majeure", phonetic: "/FORS mah-ZHUR/",
+        definition: "a clause freeing parties from acts beyond control",
+        example: "The storm triggered the force majeure clause.",
+        collocations: ["a force majeure clause", "invoke force majeure"],
+        question: "The supplier cited _______ for the delay.",
+        answer: "force majeure"
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. APPLICATION STATE & PERSISTENCE (LocalStorage)
+    // -------------------------------------------------------------------------
+    let vocabList = [];
+    let masteredIds = new Set();
+    let bookmarkedIds = new Set();
+
+    let state = {
+      level: 'all',
+      topic: 'all',
+      search: '',
+      mode: 'study',      // 'study' | 'quiz'
+      studySubView: 'flashcard', // 'flashcard' | 'grid'
+      fcIndex: 0,
+      isFlipped: false,
+      filteredWords: [],
+      // Quiz State
+      quizPool: [],
+      quizQuestions: [],
+      quizCurrentIdx: 0,
+      quizScore: 0,
+      quizType: 'toeic',
+      quizAnswered: false,
+      quizMissedWords: []
+    };
+
+    let currentWordObj = null;
+
+    function initApp() {
+      // Load custom words if any
+      const savedCustom = localStorage.getItem('toeic_custom_words');
+      const customWords = savedCustom ? JSON.parse(savedCustom) : [];
+      vocabList = [...INITIAL_VOCAB_DATA, ...customWords];
+
+      // Load mastered & bookmarked sets
+      const savedMastered = localStorage.getItem('toeic_mastered_ids');
+      const savedBookmarked = localStorage.getItem('toeic_bookmarked_ids');
+      if (savedMastered) masteredIds = new Set(JSON.parse(savedMastered));
+      if (savedBookmarked) bookmarkedIds = new Set(JSON.parse(savedBookmarked));
+
+      setupEventListeners();
+      populateTopicDropdown();
+      applyFilters();
+      updateGlobalStats();
+    }
+
+    function saveProgress() {
+      localStorage.setItem('toeic_mastered_ids', JSON.stringify([...masteredIds]));
+      localStorage.setItem('toeic_bookmarked_ids', JSON.stringify([...bookmarkedIds]));
+      updateGlobalStats();
+    }
+
+    function updateGlobalStats() {
+      document.getElementById('stat-mastered').textContent = masteredIds.size;
+      document.getElementById('stat-bookmarked').textContent = bookmarkedIds.size;
+      document.getElementById('tab-bookmark-count').textContent = bookmarkedIds.size;
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. FILTERING & NAVIGATION
+    // -------------------------------------------------------------------------
+    function setupEventListeners() {
+      // Level tab clicks
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.level = btn.dataset.level;
+          updateLevelTabUI();
+          populateTopicDropdown();
+          state.topic = 'all';
+          applyFilters();
+        });
+      });
+
+      // Keyboard navigation for flashcards
+      document.addEventListener('keydown', (e) => {
+        if (state.mode !== 'study' || state.studySubView !== 'flashcard') return;
+        if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.code === 'ArrowRight') {
+          nextFlashcard();
+        } else if (e.code === 'ArrowLeft') {
+          prevFlashcard();
+        }
+      });
+    }
+
+    function updateLevelTabUI() {
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        const lvl = btn.dataset.level;
+        if (lvl === state.level) {
+          if (lvl === 'bookmarked') {
+            btn.className = "level-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-amber-500 text-white shadow-sm flex items-center gap-1.5";
+          } else {
+            btn.className = "level-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-brand-600 text-white shadow-sm";
+          }
+        } else {
+          if (lvl === 'bookmarked') {
+            btn.className = "level-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 flex items-center gap-1.5";
+          } else {
+            btn.className = "level-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+          }
+        }
+      });
+    }
+
+    function populateTopicDropdown() {
+      const select = document.getElementById('topic-select');
+      let relevantWords = vocabList;
+      if (state.level === 'bookmarked') {
+        relevantWords = vocabList.filter(w => bookmarkedIds.has(w.id));
+      } else if (state.level !== 'all') {
+        relevantWords = vocabList.filter(w => w.level === state.level);
+      }
+
+      const topics = [...new Set(relevantWords.map(w => w.topic))];
+      select.innerHTML = `<option value="all">全部商務主題 (${relevantWords.length} 字)</option>`;
+      topics.forEach(t => {
+        const count = relevantWords.filter(w => w.topic === t).length;
+        select.innerHTML += `<option value="${t}">${t} (${count} 字)</option>`;
+      });
+    }
+
+    function handleTopicChange(val) {
+      state.topic = val;
+      applyFilters();
+    }
+
+    function handleSearch(val) {
+      state.search = val.trim().toLowerCase();
+      applyFilters();
+    }
+
+    function resetFilters() {
+      state.level = 'all';
+      state.topic = 'all';
+      state.search = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('hide-mastered-toggle').checked = false;
+      updateLevelTabUI();
+      populateTopicDropdown();
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const hideMastered = document.getElementById('hide-mastered-toggle')?.checked || false;
+
+      // Base list before hideMastered (for progress bar)
+      let baseFiltered = vocabList.filter(item => {
+        if (state.level === 'bookmarked') {
+          if (!bookmarkedIds.has(item.id)) return false;
+        } else if (state.level !== 'all') {
+          if (item.level !== state.level) return false;
+        }
+        if (state.topic !== 'all' && item.topic !== state.topic) return false;
+        if (state.search) {
+          const matchWord = item.word.toLowerCase().includes(state.search);
+          const matchDef = item.definition.toLowerCase().includes(state.search);
+          if (!matchWord && !matchDef) return false;
+        }
+        return true;
+      });
+
+      // Update topic progress bar
+      const masteredInScope = baseFiltered.filter(w => masteredIds.has(w.id)).length;
+      const totalInScope = baseFiltered.length;
+      const pct = totalInScope === 0 ? 0 : Math.round((masteredInScope / totalInScope) * 100);
+      document.getElementById('topic-progress-text').textContent = `${masteredInScope} / ${totalInScope}`;
+      document.getElementById('topic-progress-bar').style.width = `${pct}%`;
+
+      // Apply hideMastered for study view
+      state.filteredWords = hideMastered
+        ? baseFiltered.filter(w => !masteredIds.has(w.id))
+        : baseFiltered;
+
+      state.fcIndex = 0;
+      state.isFlipped = false;
+
+      if (state.mode === 'study') {
+        renderStudyView();
+      } else {
+        updateQuizSetupInfo(baseFiltered);
+      }
+    }
+
+    function switchMode(newMode) {
+      state.mode = newMode;
+      const studyBtn = document.getElementById('mode-study-btn');
+      const quizBtn = document.getElementById('mode-quiz-btn');
+      const studyView = document.getElementById('study-view');
+      const quizView = document.getElementById('quiz-view');
+
+      if (newMode === 'study') {
+        studyBtn.className = "px-4 py-2 rounded-lg text-sm font-bold bg-white text-brand-700 shadow-sm transition flex items-center gap-2";
+        quizBtn.className = "px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-2";
+        studyView.classList.remove('hidden');
+        quizView.classList.add('hidden');
+        renderStudyView();
+      } else {
+        quizBtn.className = "px-4 py-2 rounded-lg text-sm font-bold bg-white text-brand-700 shadow-sm transition flex items-center gap-2";
+        studyBtn.className = "px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-2";
+        studyView.classList.add('hidden');
+        quizView.classList.remove('hidden');
+        resetQuizToSetup();
+      }
+    }
+
+    function startQuizFromCurrent() {
+      switchMode('quiz');
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. PHASE 1: STUDY VIEW (FLASHCARD & GRID)
+    // -------------------------------------------------------------------------
+    function setStudySubView(sub) {
+      state.studySubView = sub;
+      const fcBtn = document.getElementById('view-flashcard-btn');
+      const grBtn = document.getElementById('view-grid-btn');
+      if (sub === 'flashcard') {
+        fcBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-50 text-brand-700 transition";
+        grBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+      } else {
+        grBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-50 text-brand-700 transition";
+        fcBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+      }
+      renderStudyView();
+    }
+
+    function renderStudyView() {
+      const emptyEl = document.getElementById('study-empty-state');
+      const fcEl = document.getElementById('flashcard-container');
+      const gridEl = document.getElementById('grid-container');
+
+      if (state.filteredWords.length === 0) {
+        emptyEl.classList.remove('hidden');
+        fcEl.classList.add('hidden');
+        gridEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      if (state.studySubView === 'flashcard') {
+        fcEl.classList.remove('hidden');
+        gridEl.classList.add('hidden');
+        renderFlashcard();
+      } else {
+        fcEl.classList.add('hidden');
+        gridEl.classList.remove('hidden');
+        renderGrid();
+      }
+    }
+
+    function renderFlashcard() {
+      if (state.fcIndex >= state.filteredWords.length) state.fcIndex = 0;
+      const item = state.filteredWords[state.fcIndex];
+      currentWordObj = item;
+
+      // Reset flip state visually without transition glitch
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.remove('rotate-y-180');
+      state.isFlipped = false;
+
+      document.getElementById('fc-counter').textContent = `單字 ${state.fcIndex + 1} / ${state.filteredWords.length}`;
+      
+      // Level badge color
+      const badge = document.getElementById('fc-level-badge');
+      badge.textContent = getLevelZh(item.level);
+      badge.className = `px-3 py-1 rounded-full text-xs font-bold ${getLevelBadgeStyle(item.level)}`;
+
+      document.getElementById('fc-topic-badge').textContent = item.topic;
+      document.getElementById('fc-word').textContent = item.word;
+      document.getElementById('fc-phonetic').textContent = item.phonetic;
+
+      // Back content
+      document.getElementById('fc-back-word').textContent = item.word;
+      document.getElementById('fc-back-phonetic').textContent = item.phonetic;
+      document.getElementById('fc-definition').textContent = item.definition;
+      document.getElementById('fc-example').textContent = `"${item.example}"`;
+
+      const collocContainer = document.getElementById('fc-collocations');
+      collocContainer.innerHTML = item.collocations.map(c => 
+        `<span class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 border border-amber-400/30 text-xs font-medium">${c}</span>`
+      ).join('');
+
+      updateFlashcardActionButtons(item.id);
+    }
+
+    function updateFlashcardActionButtons(id) {
+      const bmBtn = document.getElementById('fc-bookmark-btn');
+      const msBtn = document.getElementById('fc-master-btn');
+
+      if (bookmarkedIds.has(id)) {
+        bmBtn.className = "w-10 h-10 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-500 transition shadow-2xs";
+      } else {
+        bmBtn.className = "w-10 h-10 rounded-full bg-slate-50 hover:bg-amber-50 border border-slate-200 flex items-center justify-center text-slate-400 transition";
+      }
+
+      if (masteredIds.has(id)) {
+        msBtn.className = "px-3.5 h-10 rounded-full bg-emerald-500 text-white flex items-center gap-1.5 text-xs font-bold transition shadow-xs";
+        msBtn.innerHTML = `<i class="fa-solid fa-check"></i><span>已熟記</span>`;
+      } else {
+        msBtn.className = "px-3.5 h-10 rounded-full bg-slate-50 hover:bg-emerald-50 border border-slate-200 flex items-center gap-1.5 text-xs font-bold text-slate-500 transition";
+        msBtn.innerHTML = `<i class="fa-solid fa-check"></i><span>標記熟記</span>`;
+      }
+    }
+
+    function flipFlashcard() {
+      state.isFlipped = !state.isFlipped;
+      const inner = document.getElementById('flashcard-inner');
+      if (state.isFlipped) {
+        inner.classList.add('rotate-y-180');
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+    }
+
+    function nextFlashcard() {
+      if (state.filteredWords.length === 0) return;
+      state.fcIndex = (state.fcIndex + 1) % state.filteredWords.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      if (state.filteredWords.length === 0) return;
+      state.fcIndex = (state.fcIndex - 1 + state.filteredWords.length) % state.filteredWords.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = state.filteredWords.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.filteredWords[i], state.filteredWords[j]] = [state.filteredWords[j], state.filteredWords[i]];
+      }
+      state.fcIndex = 0;
+      renderFlashcard();
+      showToast('已隨機打亂單字卡順序！');
+    }
+
+    function toggleCurrentBookmark() {
+      if (!currentWordObj) return;
+      toggleBookmarkById(currentWordObj.id);
+      updateFlashcardActionButtons(currentWordObj.id);
+    }
+
+    function toggleCurrentMastered() {
+      if (!currentWordObj) return;
+      toggleMasteredById(currentWordObj.id);
+      updateFlashcardActionButtons(currentWordObj.id);
+    }
+
+    function toggleBookmarkById(id) {
+      if (bookmarkedIds.has(id)) {
+        bookmarkedIds.delete(id);
+        showToast('已從重點單字本移除');
+      } else {
+        bookmarkedIds.add(id);
+        showToast('已加入重點單字本 ★');
+      }
+      saveProgress();
+      populateTopicDropdown();
+      if (state.studySubView === 'grid') renderGrid();
+    }
+
+    function toggleMasteredById(id) {
+      if (masteredIds.has(id)) {
+        masteredIds.delete(id);
+      } else {
+        masteredIds.add(id);
+        showToast('已標記為熟記！繼續保持 💪');
+      }
+      saveProgress();
+      // Recalculate progress bar without resetting card index abruptly
+      const hideMastered = document.getElementById('hide-mastered-toggle')?.checked || false;
+      if (hideMastered) {
+        applyFilters();
+      } else {
+        // Just update progress bar
+        const baseFiltered = vocabList.filter(item => {
+          if (state.level === 'bookmarked' && !bookmarkedIds.has(item.id)) return false;
+          if (state.level !== 'all' && state.level !== 'bookmarked' && item.level !== state.level) return false;
+          if (state.topic !== 'all' && item.topic !== state.topic) return false;
+          return true;
+        });
+        const masteredInScope = baseFiltered.filter(w => masteredIds.has(w.id)).length;
+        const pct = baseFiltered.length === 0 ? 0 : Math.round((masteredInScope / baseFiltered.length) * 100);
+        document.getElementById('topic-progress-text').textContent = `${masteredInScope} / ${baseFiltered.length}`;
+        document.getElementById('topic-progress-bar').style.width = `${pct}%`;
+        if (state.studySubView === 'grid') renderGrid();
+      }
+    }
+
+    function renderGrid() {
+      const container = document.getElementById('grid-container');
+      container.innerHTML = state.filteredWords.map(item => {
+        const isBm = bookmarkedIds.has(item.id);
+        const isMs = masteredIds.has(item.id);
+        return `
+          <div class="bg-white rounded-2xl border ${isMs ? 'border-emerald-200 bg-emerald-50/10' : 'border-slate-200'} p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${getLevelBadgeStyle(item.level)}">${getLevelZh(item.level)}</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="toggleBookmarkById('${item.id}')" class="w-8 h-8 rounded-full ${isBm ? 'bg-amber-100 text-amber-500' : 'bg-slate-100 text-slate-400 hover:text-amber-500'} flex items-center justify-center transition" title="重點標記">
+                    <i class="fa-solid fa-star text-xs"></i>
+                  </button>
+                  <button onclick="toggleMasteredById('${item.id}')" class="w-8 h-8 rounded-full ${isMs ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-400 hover:text-emerald-600'} flex items-center justify-center transition" title="標記熟記">
+                    <i class="fa-solid fa-check text-xs"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-2 mb-1">
+                <h3 class="text-xl font-extrabold text-slate-900">${item.word}</h3>
+                <button onclick="speakText('${item.word.replace(/'/g, "\\'")}')" class="text-brand-600 hover:text-brand-800 p-1" title="發音">
+                  <i class="fa-solid fa-volume-high text-sm"></i>
+                </button>
+              </div>
+              <p class="text-xs font-mono text-slate-400 mb-3">${item.phonetic}</p>
+              
+              <p class="text-sm font-semibold text-slate-800 mb-3">${item.definition}</p>
+              
+              <div class="flex flex-wrap gap-1.5 mb-3">
+                ${item.collocations.map(c => `<span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded-md text-[11px] font-medium">${c}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 text-xs text-slate-600 italic flex items-start justify-between gap-2">
+              <span>"${item.example}"</span>
+              <button onclick="speakText('${item.example.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-brand-600 shrink-0 mt-0.5" title="朗讀例句">
+                <i class="fa-solid fa-play"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. PHASE 2: INTERACTIVE TOEIC QUIZ ENGINE
+    // -------------------------------------------------------------------------
+    function updateQuizSetupInfo(pool) {
+      state.quizPool = pool;
+      const lvlText = state.level === 'all' ? '全部程度' : (state.level === 'bookmarked' ? '重點單字本' : getLevelZh(state.level));
+      const topText = state.topic === 'all' ? '全部主題' : state.topic;
+      document.getElementById('quiz-scope-label').textContent = `${lvlText}・${topText}`;
+      document.getElementById('quiz-pool-count').textContent = `可用題庫：${pool.length} 題`;
+    }
+
+    function resetQuizToSetup() {
+      document.getElementById('quiz-setup-screen').classList.remove('hidden');
+      document.getElementById('quiz-active-screen').classList.add('hidden');
+      document.getElementById('quiz-result-screen').classList.add('hidden');
+      applyFilters();
+    }
+
+    function beginQuiz(customPool = null) {
+      const pool = customPool || state.quizPool;
+      if (pool.length < 2) {
+        showToast('目前篩選範圍單字不足（至少需 2 個單字），請放寬篩選條件！');
+        return;
+      }
+
+      const typeEl = document.querySelector('input[name="quiz-type"]:checked');
+      const countEl = document.querySelector('input[name="quiz-count"]:checked');
+      state.quizType = typeEl ? typeEl.value : 'toeic';
+      const requestedCount = countEl ? parseInt(countEl.value, 10) : 10;
+
+      // Shuffle pool and slice
+      const shuffled = [...pool].sort(() => Math.random() - 0.5);
+      const selectedWords = shuffled.slice(0, Math.min(requestedCount, shuffled.length));
+
+      // Build questions with 4 plausible distractors
+      state.quizQuestions = selectedWords.map(target => {
+        const correctAns = state.quizType === 'toeic' ? target.answer : target.word;
+        
+        // Prefer distractors from same level/topic, fallback to entire vocabList
+        let distractorCandidates = vocabList.filter(w => w.id !== target.id && w.level === target.level);
+        if (distractorCandidates.length < 4) {
+          distractorCandidates = vocabList.filter(w => w.id !== target.id);
+        }
+        
+        const shuffledDistractors = distractorCandidates
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3)
+          .map(d => state.quizType === 'toeic' ? d.answer : d.word);
+
+        const options = [correctAns, ...shuffledDistractors].sort(() => Math.random() - 0.5);
+
+        return {
+          wordObj: target,
+          prompt: state.quizType === 'toeic' ? target.question : target.definition,
+          correctAnswer: correctAns,
+          options: options
+        };
+      });
+
+      state.quizCurrentIdx = 0;
+      state.quizScore = 0;
+      state.quizMissedWords = [];
+
+      document.getElementById('quiz-setup-screen').classList.add('hidden');
+      document.getElementById('quiz-result-screen').classList.add('hidden');
+      document.getElementById('quiz-active-screen').classList.remove('hidden');
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      state.quizAnswered = false;
+      const q = state.quizQuestions[state.quizCurrentIdx];
+      const total = state.quizQuestions.length;
+
+      document.getElementById('quiz-q-progress').textContent = `第 ${state.quizCurrentIdx + 1} / ${total} 題`;
+      document.getElementById('quiz-q-topic').textContent = `${getLevelZh(q.wordObj.level)}・${q.wordObj.topic}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((state.quizCurrentIdx + 1) / total) * 100}%`;
+
+      document.getElementById('quiz-q-instruction').textContent = state.quizType === 'toeic'
+        ? 'TOEIC Part 5 實戰填空：請選出最適合填入空格的單字'
+        : '英文釋義配對：請選出符合下列英文定義的單字';
+
+      document.getElementById('quiz-q-text').textContent = q.prompt;
+
+      // Hide feedback & next btn
+      document.getElementById('quiz-feedback-box').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const labels = ['(A)', '(B)', '(C)', '(D)'];
+      const optContainer = document.getElementById('quiz-options-container');
+      optContainer.innerHTML = q.options.map((opt, idx) => `
+        <button onclick="submitQuizAnswer('${opt.replace(/'/g, "\\'")}', this)" class="quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50/40 transition flex items-center gap-3.5 font-semibold text-slate-800">
+          <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">${labels[idx]}</span>
+          <span class="text-base">${opt}</span>
+        </button>
+      `).join('');
+    }
+
+    function submitQuizAnswer(selectedOpt, btnEl) {
+      if (state.quizAnswered) return;
+      state.quizAnswered = true;
+
+      const q = state.quizQuestions[state.quizCurrentIdx];
+      const isCorrect = selectedOpt === q.correctAnswer;
+
+      // Disable all option buttons & highlight right/wrong
+      document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+        btn.disabled = true;
+        const text = btn.querySelector('span:last-child').textContent;
+        if (text === q.correctAnswer) {
+          btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold flex items-center gap-3.5";
+          btn.querySelector('span:first-child').className = "w-8 h-8 rounded-lg bg-emerald-500 text-white font-bold text-xs flex items-center justify-center shrink-0";
+        } else if (btn === btnEl && !isCorrect) {
+          btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold flex items-center gap-3.5";
+          btn.querySelector('span:first-child').className = "w-8 h-8 rounded-lg bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0";
+        } else {
+          btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-100 bg-slate-50/50 text-slate-400 flex items-center gap-3.5";
+        }
+      });
+
+      const fbBox = document.getElementById('quiz-feedback-box');
+      const fbIcon = document.getElementById('quiz-feedback-icon');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+
+      if (isCorrect) {
+        state.quizScore++;
+        fbBox.className = "rounded-2xl p-5 mb-6 border border-emerald-200 bg-emerald-50/60 transition-all";
+        fbIcon.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i>`;
+        fbTitle.textContent = "答對了！精準掌握多益考點";
+        fbTitle.className = "font-extrabold text-base text-emerald-800";
+      } else {
+        state.quizMissedWords.push(q.wordObj);
+        fbBox.className = "rounded-2xl p-5 mb-6 border border-rose-200 bg-rose-50/60 transition-all";
+        fbIcon.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i>`;
+        fbTitle.textContent = `答錯了！正確答案是 "${q.correctAnswer}"`;
+        fbTitle.className = "font-extrabold text-base text-rose-800";
+      }
+
+      // Fill detailed explanation
+      document.getElementById('fb-word').textContent = q.wordObj.word;
+      document.getElementById('fb-phonetic').textContent = q.wordObj.phonetic;
+      document.getElementById('fb-def').textContent = q.wordObj.definition;
+      document.getElementById('fb-colloc').textContent = q.wordObj.collocations.join(' / ');
+      document.getElementById('fb-example').textContent = `"${q.wordObj.example}"`;
+      
+      document.getElementById('quiz-speak-ans-btn').onclick = () => speakText(q.wordObj.word);
+
+      fbBox.classList.remove('hidden');
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.querySelector('span').textContent = state.quizCurrentIdx + 1 >= state.quizQuestions.length ? '查看測驗成績' : '下一題';
+    }
+
+    function nextQuizQuestion() {
+      if (state.quizCurrentIdx + 1 < state.quizQuestions.length) {
+        state.quizCurrentIdx++;
+        renderQuizQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      document.getElementById('quiz-active-screen').classList.add('hidden');
+      document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+      const total = state.quizQuestions.length;
+      const accuracy = Math.round((state.quizScore / total) * 100);
+      const toeicScaled = Math.round((state.quizScore / total) * 100);
+
+      document.getElementById('res-score').textContent = toeicScaled;
+      document.getElementById('res-correct').textContent = `${state.quizScore}/${total}`;
+      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+
+      const missedContainer = document.getElementById('res-missed-container');
+      const retakeBtn = document.getElementById('retake-missed-btn');
+
+      if (state.quizMissedWords.length === 0) {
+        missedContainer.classList.add('hidden');
+        retakeBtn.classList.add('hidden');
+      } else {
+        missedContainer.classList.remove('hidden');
+        retakeBtn.classList.remove('hidden');
+        document.getElementById('res-missed-count').textContent = state.quizMissedWords.length;
+        document.getElementById('res-missed-list').innerHTML = state.quizMissedWords.map(w => `
+          <li class="bg-white p-3 rounded-xl border border-rose-100 flex items-center justify-between gap-2">
+            <div>
+              <strong class="text-slate-900">${w.word}</strong>
+              <span class="text-xs text-slate-500 ml-2">${w.definition}</span>
+            </div>
+            <button onclick="speakText('${w.word.replace(/'/g, "\\'")}')" class="text-xs text-brand-600 hover:underline shrink-0">
+              <i class="fa-solid fa-volume-high"></i> 發音
+            </button>
+          </li>
+        `).join('');
+      }
+    }
+
+    function addAllMissedToBookmarks() {
+      state.quizMissedWords.forEach(w => bookmarkedIds.add(w.id));
+      saveProgress();
+      populateTopicDropdown();
+      showToast(`已將 ${state.quizMissedWords.length} 個錯題單字加入「重點單字本」！`);
+    }
+
+    function retakeMissedWords() {
+      if (state.quizMissedWords.length === 0) return;
+      // Note: if only 1 missed word, pad pool with 1 extra word so 4 options still generate smoothly
+      let pool = [...state.quizMissedWords];
+      beginQuiz(pool);
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. UTILITIES (TTS Speech, Modals, Custom Import, Helpers)
+    // -------------------------------------------------------------------------
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('您的瀏覽器不支援語音朗讀功能');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.92;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function getLevelZh(lvl) {
+      if (lvl === 'Intermediate') return '中級';
+      if (lvl === 'Upper-Intermediate') return '中高級';
+      if (lvl === 'Advanced') return '高級';
+      return lvl;
+    }
+
+    function getLevelBadgeStyle(lvl) {
+      if (lvl === 'Intermediate') return 'bg-sky-100 text-sky-700';
+      if (lvl === 'Upper-Intermediate') return 'bg-indigo-100 text-indigo-700';
+      if (lvl === 'Advanced') return 'bg-purple-100 text-purple-700';
+      return 'bg-slate-100 text-slate-700';
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+
+    function importCustomWords() {
+      const raw = document.getElementById('import-json-input').value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) throw new Error('格式必須為陣列');
+        const formatted = parsed.map((item, idx) => ({
+          id: `custom-${Date.now()}-${idx}`,
+          level: item.level || 'Intermediate',
+          topic: item.topic || '自訂商務主題',
+          word: item.word,
+          phonetic: item.phonetic || '',
+          definition: item.definition || '',
+          example: item.example || '',
+          collocations: Array.isArray(item.collocations) ? item.collocations : [],
+          question: item.question || `Please select the correct word: _______`,
+          answer: item.answer || item.word
+        }));
+
+        const savedCustom = localStorage.getItem('toeic_custom_words');
+        const existingCustom = savedCustom ? JSON.parse(savedCustom) : [];
+        const updatedCustom = [...existingCustom, ...formatted];
+        localStorage.setItem('toeic_custom_words', JSON.stringify(updatedCustom));
+
+        vocabList = [...INITIAL_VOCAB_DATA, ...updatedCustom];
+        closeModal('import-modal');
+        document.getElementById('import-json-input').value = '';
+        populateTopicDropdown();
+        applyFilters();
+        showToast(`成功匯入 ${formatted.length} 個自訂單字！`);
+      } catch (err) {
+        showToast('JSON 格式解析失敗，請檢查括號與引號是否正確。');
+      }
+    }
+
+    // Boot up
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
